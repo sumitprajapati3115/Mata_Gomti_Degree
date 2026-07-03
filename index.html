@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mata Gomti Devi Degree College - Birauli, Kaushambi</title>
+  <link rel="icon" href="image/logo.png" type="image/png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.css">
+  <!-- Preload Hero Images to prevent flash -->
+  <link rel="preload" as="image" href="image/hero (1).jpg">
+  <link rel="preload" as="image" href="image/hero (2).jpg>
+  <link rel="preload" as="image" href="image/hero (4).jpg">
+  <style>
+    /* ===== HERO SLIDER ===== */
+    .hero-section {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+    }
+    .hero-slide {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      /* Add a dark fallback color to prevent white flash before image loads */
+      background-color: var(--navy);
+    }
+    .hero-slide-1 {
+      background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('image/hero\ \(1\).jpg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .hero-slide-2 {
+      background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('image/hero\ \(2\).jpg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .hero-slide-3 {
+      background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('image/hero\ \(4\).jpg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+
+    /* Particle canvas */
+    #particleCanvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+    }
+    .hero-tagline {
+      font-size: 0.9rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-desc {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 25px;
+      max-width: 500px;
+    }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, var(--saffron), #ff4500);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(255,107,0,0.4);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(255,107,0,0.6);
+      color: white;
+    }
+    .btn-hero-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.6);
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-hero-outline:hover {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border-color: white;
+    }
+
+    .hero-image-col {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .hero-college-logo {
+      width: 220px;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+      animation: float-logo 4s ease-in-out infinite;
+    }
+    @keyframes float-logo {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+
+    .carousel-indicators button {
+      background-color: var(--gold) !important;
+      width: 12px !important;
+      height: 12px !important;
+      border-radius: 50% !important;
+    }
+
+    /* ===== NOTICE/ANNOUNCEMENT STRIP ===== */
+    .notice-strip {
+      background: var(--gold);
+      padding: 8px 0;
+    }
+    .notice-strip .notice-label {
+      background: var(--deep-maroon);
+      color: white;
+      padding: 2px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-right: 15px;
+      white-space: nowrap;
+    }
+    .notice-strip .notice-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow: hidden;
+    }
+    .notice-marquee {
+      animation: marquee 25s linear infinite;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title-wrapper { text-align: center; margin-bottom: 40px; }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--saffron);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .section-divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold));
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section { padding: 70px 0; background: #fff; }
+    .about-img-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .about-img-wrapper img { width: 100%; height: 320px; object-fit: cover; }
+    .about-badge {
+      position: absolute;
+      bottom: 20px; right: 20px;
+      background: linear-gradient(135deg, var(--saffron), var(--deep-maroon));
+      color: white;
+      padding: 15px 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .about-badge .big-num { font-size: 2rem; display: block; }
+    .about-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .about-feature-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== WHY CHOOSE US SECTION ===== */
+    .why-choose-us-section { padding: 70px 0; background: var(--light-bg); }
+    .why-card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid #eef0f5;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .why-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border-color: var(--saffron);
+    }
+    .why-card-icon {
+      width: 70px; height: 70px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      transition: all 0.4s ease;
+    }
+    .why-card:hover .why-card-icon { transform: scale(1.1) rotate(10deg); box-shadow: 0 8px 20px rgba(255,107,0,0.4); }
+    .why-card-title { font-weight: 700; color: var(--navy); font-size: 1.1rem; margin-bottom: 10px; }
+    .why-card-desc { font-size: 0.85rem; color: #666; line-height: 1.7; margin-bottom: 0; }
+
+    /* ===== COURSES SECTION ===== */
+    .courses-section { padding: 70px 0; background: var(--light-bg); }
+    .course-tab-btn {
+      background: white;
+      border: 2px solid #e0e0e0;
+      color: var(--navy);
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 5px;
+    }
+    .course-tab-btn.active, .course-tab-btn:hover {
+      background: linear-gradient(135deg, var(--navy), var(--forest-green));
+      color: white;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(10,31,92,0.3);
+    }
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      height: 100%;
+      border: 1px solid #eee;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    .course-card-header {
+      padding: 25px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .course-ug { background: linear-gradient(135deg, var(--navy), #1a3a8f); }
+    .course-pg { background: linear-gradient(135deg, var(--deep-maroon), #5a0000); }
+    .course-prof { background: linear-gradient(135deg, var(--forest-green), #0a4d1a); }
+    .course-card-icon {
+      font-size: 2.5rem;
+      color: rgba(255,255,255,0.3);
+      position: absolute;
+      right: 20px; top: 15px;
+    }
+    .course-card-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+    }
+    .course-card-subtitle {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .course-card-body { padding: 20px; }
+    .course-subject-list {
+      list-style: none;
+      padding: 0;
+    }
+    .course-subject-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #eee;
+      font-size: 0.88rem;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .course-subject-list li i { color: var(--forest-green); font-size: 0.75rem; }
+    .course-card-footer {
+      padding: 15px 20px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-apply {
+      background: linear-gradient(135deg, var(--saffron), #ff4500);
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .btn-apply:hover { transform: scale(1.05); color: white; }
+
+    /* ===== FACILITIES ===== */
+    .facilities-section { padding: 70px 0; background: linear-gradient(135deg, var(--navy) 0%, #0d2b5e 100%); }
+    .facility-card {
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s;
+      color: white;
+      height: 100%;
+    }
+    .facility-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+    .facility-icon {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      margin: 0 auto 18px;
+    }
+    .facility-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .facility-desc { font-size: 0.82rem; opacity: 0.7; }
+
+    /* ===== GALLERY ===== */
+    .gallery-section { padding: 70px 0; background: #fff; }
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .gallery-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(10,31,92,0.8), transparent);
+      opacity: 0;
+      transition: 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 15px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ===== AFFILIATION STRIP ===== */
+    .affiliation-section {
+      padding: 40px 0;
+      background: var(--light-bg);
+      border-top: 3px solid var(--saffron);
+    }
+    .affil-badge {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 15px 25px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      height: 100%;
+    }
+    .affil-badge:hover {
+      border-color: var(--saffron);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,107,0,0.2);
+    }
+    .affil-badge .affil-name {
+      font-size: 1.1rem;
+      color: var(--deep-maroon);
+    }
+    .affil-badge small { font-size: 0.75rem; color: #777; font-weight: 400; display: block; }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section { padding: 70px 0; background: #fff; }
+    .contact-card {
+      background: linear-gradient(135deg, var(--navy), #1a3a8f);
+      border-radius: 20px;
+      padding: 40px;
+      color: white;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .contact-icon {
+      width: 45px; height: 45px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .contact-form .form-control {
+      border-radius: 10px;
+      border: 2px solid #e0e0e0;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    .contact-form .form-control:focus {
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255,107,0,0.15);
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--saffron), var(--deep-maroon));
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,0,0.4); }
+
+    /* ===== FLOATING APPLY BUTTON ===== */
+    .float-apply {
+      position: fixed;
+      right: 20px;
+      bottom: 30px;
+      z-index: 999;
+      background: linear-gradient(135deg, var(--saffron), var(--deep-maroon));
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 30px rgba(255,107,0,0.5);
+      cursor: pointer;
+      animation: float-btn 3s ease-in-out infinite;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @keyframes float-btn {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 95px;
+      z-index: 999;
+      background: #25D366;
+      color: white;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .whatsapp-float:hover { transform: scale(1.15); color: white; }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed;
+      right: 20px; bottom: 155px;
+      z-index: 999;
+      background: var(--navy);
+      color: white;
+      width: 45px; height: 45px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+    #scrollTop:hover { background: var(--saffron); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero-section { min-height: 480px; }
+      .hero-slide { min-height: 480px; padding: 30px 0; }
+      .hero-image-col { display: none; }
+      .hero-stats { gap: 12px; flex-wrap: wrap; }
+      .hero-stat { padding: 8px 12px; }
+      .contact-card { padding: 25px 20px; }
+      
+      /* Adjust floating buttons for mobile */
+      .float-apply { padding: 10px 16px; font-size: 0.8rem; bottom: 15px; right: 15px; }
+      .whatsapp-float { width: 45px; height: 45px; font-size: 1.2rem; bottom: 65px; right: 15px; }
+      #scrollTop { width: 40px; height: 40px; bottom: 120px; right: 15px; }
+    }
+
+    @media (max-width: 576px) {
+      .section-title { font-size: 1.4rem; }
+      .stat-num { font-size: 2.2rem; }
+    }
+
+    /* ===== ANIMATE ON SCROLL ===== */
+    .aos-fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    .aos-fade-up.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .aos-delay-1 { transition-delay: 0.1s; }
+    .aos-delay-2 { transition-delay: 0.2s; }
+    .aos-delay-3 { transition-delay: 0.3s; }
+    .aos-delay-4 { transition-delay: 0.4s; }
+    .aos-delay-5 { transition-delay: 0.5s; }
+
+  </style>
+</head>
+<body>
+
+<!-- Linked Navbar -->
+<div id="navbar-placeholder"></div>
+
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
+  <canvas id="particleCanvas"></canvas>
+  <div id="heroCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel" data-bs-interval="3000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner h-100">
+      <!-- Slide 1 -->
+      <div class="carousel-item active h-100">
+        <div class="hero-slide hero-slide-1">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-7 hero-content" data-slide="0">
+                <div class="hero-tagline">✦ शिक्षा - स्वास्थ्य - स्वावलंबन ✦</div>
+                <h1 class="hero-title">
+                  Welcome to <span>Mata Gomti Devi</span><br>Degree College, Birauli
+                </h1>
+                <p class="hero-desc">Affiliated to Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj. Offering quality education in D.EL.ED, Arts & Science streams.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <a href="#courses" class="btn-hero-primary">Explore Courses</a>
+                  <a href="https://erp.mgddegreecollege.in/online_admission" class="btn-hero-outline">Apply Now →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item h-100">
+        <div class="hero-slide hero-slide-2">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-8 hero-content">
+                <div class="hero-tagline">✦ Undergraduate Programs ✦</div>
+                <h1 class="hero-title">
+                  B.A. & B.Sc. <span>Admissions</span><br>Are Now Open!
+                </h1>
+                <p class="hero-desc">Build a strong academic foundation with our Bachelor of Arts and Bachelor of Science degrees, taught by qualified and experienced teachers.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <a href="#courses" class="btn-hero-primary">View UG Courses</a>
+                  <a href="tel:9838268666" class="btn-hero-outline"><i class="fas fa-phone-alt me-2"></i>9838268666</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item h-100">
+        <div class="hero-slide hero-slide-3">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-8 hero-content">
+                <div class="hero-tagline">✦ Professional Teacher Training ✦</div>
+                <h1 class="hero-title">
+                  Diploma in Elementary Education<br><span>(D.EL.ED / B.T.C.)</span>
+                </h1>
+                <p class="hero-desc">Start your journey to become a qualified teacher with our D.EL.ED (formerly B.T.C.) program. We focus on quality education and practical training.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <a href="#courses" class="btn-hero-primary">Learn More</a>
+                  <a href="#contact" class="btn-hero-outline">Enquire Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+<!-- NOTICE STRIP -->
+<div class="notice-strip">
+  <div class="container">
+    <div class="d-flex align-items-center overflow-hidden">
+      <span class="notice-label"><i class="fas fa-bell me-1"></i>NOTICE</span>
+      <div class="notice-text flex-grow-1 overflow-hidden">
+        <span class="notice-marquee">
+          📢 प्रवेश प्रारंभ! सत्र 2026-27 | Admission Open for D.EL.ED, B.A., and B.Sc. | 
+          Affiliated to Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj | 
+          Contact: 9838268666 | शिक्षा - स्वास्थ्य - स्वावलंबन |
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="about-img-wrapper">
+          <img src="image/hero (2).jpg" alt="About Us Image" class="img-fluid rounded shadow">
+          <div class="about-badge">
+            <span class="big-num">15+</span>
+            Years of<br>Excellence
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 aos-fade-up aos-delay-2">
+        <h2 class="section-title text-start" style="margin-bottom:0;">About <span style="color:var(--saffron);">Mata Gomti Devi Degree College</span></h2>
+        <div style="width:50px;height:4px;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:2px;margin:15px 0;"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:20px;">
+          Mata Gomti Devi Degree College, located in Birauli, Chail, Kaushambi, is a premier educational institution affiliated with Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj. We are dedicated to providing quality higher education to the students of Kaushambi and nearby areas.
+        </p>
+        <p style="color:#555;line-height:1.8;margin-bottom:25px;">
+          हमारा लक्ष्य है — <strong style="color:var(--deep-maroon);">"शिक्षा - स्वास्थ्य - स्वावलंबन"</strong> — 
+          छात्र-छात्राओं के व्यक्तित्व विकास एवं स्वास्थ्य संवर्धन हेतु सुयोग्य शिक्षकों द्वारा निरन्तर कक्षाएं संचालित की जाती हैं तथा छात्र-छात्राओं की गुणवत्ता पर ध्यान दिया जाता है।
+        </p>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-university"></i></div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem;color:var(--navy);">University Affiliated</div>
+                <div style="font-size:0.82rem;color:#666;">Courses recognized by State University</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem;color:var(--navy);">Expert Faculty</div>
+                <div style="font-size:0.82rem;color:#666;">Experienced professors</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-flask"></i></div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem;color:var(--navy);">Modern Labs</div>
+                <div style="font-size:0.82rem;color:#666;">Science & Computer labs</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-rupee-sign"></i></div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem;color:var(--navy);">100% Scholarship</div>
+                <div style="font-size:0.82rem;color:#666;">Support for eligible students</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US SECTION -->
+<section class="why-choose-us-section" id="why-choose-us">
+  <div class="container">
+    <div class="section-title-wrapper aos-fade-up">
+      <div class="section-eyebrow">Our Strengths</div>
+      <h2 class="section-title">Why Choose <span style="color:var(--saffron);">Us</span>?</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 aos-fade-up">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-user-tie"></i></div>
+          <h5 class="why-card-title">Qualified Teachers</h5>
+          <p class="why-card-desc">We ensure 100% success and quality education delivered by a team of highly qualified and dedicated teachers.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-1">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-female"></i></div>
+          <h5 class="why-card-title">Self-Center for Girls</h5>
+          <p class="why-card-desc">To provide a safe and convenient environment, the college is a designated self-center for examinations for female students.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-2">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-spa"></i></div>
+          <h5 class="why-card-title">Holistic Development</h5>
+          <p class="why-card-desc">We focus on personality development, health promotion, and refinement through special classes and Art of Living sessions.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-3">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-rupee-sign"></i></div>
+          <h5 class="why-card-title">100% Scholarship Assistance</h5>
+          <p class="why-card-desc">We provide complete assistance to ensure all eligible students can avail the benefits of government scholarship schemes.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-4">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-leaf"></i></div>
+          <h5 class="why-card-title">Naturopathy (Natural Medicine)</h5>
+          <p class="why-card-desc">Promoting a healthy lifestyle through the principles of natural medicine and well-being practices for students.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-5">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-check-circle"></i></div>
+          <h5 class="why-card-title">Growing Course List</h5>
+          <p class="why-card-desc">Compared to previous years, we are continuously adding more academic and computer courses to serve the students of Kaushambi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES SECTION -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="section-title-wrapper aos-fade-up">
+      <div class="section-eyebrow">Admissions Open</div>
+      <h2 class="section-title">Courses We Offer</h2>
+      <p style="color:#666;max-width:600px;margin:10px auto 0;">University affiliated courses designed for your academic and professional growth.</p>
+      <div class="section-divider mt-3"></div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- B.A. Card -->
+      <div class="col-lg-4 col-md-6 aos-fade-up">
+        <div class="course-card">
+          <div class="course-card-header course-ug">
+            <i class="fas fa-book course-card-icon"></i>
+            <div class="course-card-subtitle">Bachelor of Arts</div>
+            <div class="course-card-title">B.A.</div>
+          </div>
+          <div class="course-card-body">
+            <ul class="course-subject-list">
+              <li><i class="fas fa-circle"></i>Hindi & English Literature</li>
+              <li><i class="fas fa-circle"></i>Sociology, Political Science</li>
+              <li><i class="fas fa-circle"></i>Sanskrit, Education</li>
+              <li><i class="fas fa-circle"></i>Ancient Indian History</li>
+            </ul>
+          </div>
+          <div class="course-card-footer">
+            <span style="font-size:0.82rem;color:#888;">Duration: 3 Years</span>
+            <a href="https://erp.mgddegreecollege.in/online_admission" class="btn-apply">Apply Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- B.Sc. Card -->
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-1">
+        <div class="course-card">
+          <div class="course-card-header course-ug">
+            <i class="fas fa-atom course-card-icon"></i>
+            <div class="course-card-subtitle">Bachelor of Science</div>
+            <div class="course-card-title">B.Sc.</div>
+          </div>
+          <div class="course-card-body">
+            <ul class="course-subject-list">
+              <li><i class="fas fa-circle"></i>Physics & Mathematics (PCM Group)</li>
+              <li><i class="fas fa-circle"></i>Zoology & Botany (ZBC Group)</li>
+              <li><i class="fas fa-circle"></i>Chemistry (Common Subject)</li>
+              <li><i class="fas fa-circle"></i>Practical Labs & Experiments</li>
+            </ul>
+          </div>
+          <div class="course-card-footer">
+            <span style="font-size:0.82rem;color:#888;">Duration: 3 Years</span>
+            <a href="https://erp.mgddegreecollege.in/online_admission" class="btn-apply">Apply Now</a>
+          </div>
+        </div>
+      </div>
+      <!-- D.EL.ED Card -->
+      <div class="col-lg-4 col-md-6 aos-fade-up aos-delay-2">
+        <div class="course-card">
+          <div class="course-card-header course-prof">
+            <i class="fas fa-chalkboard course-card-icon"></i>
+            <div class="course-card-subtitle">Diploma in Elementary Education</div>
+            <div class="course-card-title">D.EL.ED / B.T.C.</div>
+          </div>
+          <div class="course-card-body">
+            <ul class="course-subject-list">
+              <li><i class="fas fa-circle"></i>Child Development</li>
+              <li><i class="fas fa-circle"></i>Teaching Methodologies</li>
+              <li><i class="fas fa-circle"></i>Educational Psychology</li>
+              <li><i class="fas fa-circle"></i>School Management</li>
+              <li><i class="fas fa-circle"></i>Practical Training</li>
+            </ul>
+          </div>
+          <div class="course-card-footer">
+            <span style="font-size:0.82rem;color:#888;">Duration: 2 Years</span>
+            <a href="https://erp.mgddegreecollege.in/online_admission" class="btn-apply">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FACILITIES SECTION -->
+<section class="facilities-section" id="facilities">
+  <div class="container">
+    <div class="section-title-wrapper aos-fade-up">
+      <div class="section-eyebrow" style="color:var(--gold);">Infrastructure</div>
+      <h2 class="section-title" style="color:white;">College Facilities</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2 aos-fade-up">
+        <div class="facility-card">
+          <div class="facility-icon"><i class="fas fa-book-open"></i></div>
+          <div class="facility-title">Library</div>
+          <div class="facility-desc">5000+ books & digital resources</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 aos-fade-up aos-delay-1">
+        <div class="facility-card">
+          <div class="facility-icon"><i class="fas fa-flask"></i></div>
+          <div class="facility-title">Science Labs</div>
+          <div class="facility-desc">Physics, Chemistry, Biology labs</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 aos-fade-up aos-delay-2">
+        <div class="facility-card">
+          <div class="facility-icon"><i class="fas fa-desktop"></i></div>
+          <div class="facility-title">Computer Lab</div>
+          <div class="facility-desc">Latest systems with internet</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 aos-fade-up aos-delay-3">
+        <div class="facility-card">
+          <div class="facility-icon"><i class="fas fa-futbol"></i></div>
+          <div class="facility-title">Sports Ground</div>
+          <div class="facility-desc">For physical development</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 aos-fade-up aos-delay-1">
+        <div class="facility-card">
+          <div class="facility-icon"><i class="fas fa-building"></i></div>
+          <div class="facility-title">Hostel</div>
+          <div class="facility-desc">Safe accommodation available</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 aos-fade-up aos-delay-2">
+        <div class="facility-card">
+          <div class="facility-icon"><i class="fas fa-wifi"></i></div>
+          <div class="facility-title">Wi-Fi Campus</div>
+          <div class="facility-desc">High-speed internet access</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATION -->
+<section class="affiliation-section">
+  <div class="container">
+    <div class="section-title-wrapper">
+      <div class="section-eyebrow">Recognized By</div>
+      <h2 class="section-title">Affiliation & Recognition</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6">
+        <div class="affil-badge">
+          <div style="font-size:2rem;margin-bottom:5px;"><i class="fas fa-university text-primary"></i></div>
+          <div class="affil-name">Prof. Rajendra Singh (Rajju Bhaiya) University</div>
+          <small>Prayagraj - Primary Affiliation</small>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="affil-badge">
+          <div style="font-size:2rem;margin-bottom:5px;"><i class="fas fa-stamp text-success"></i></div>
+          <div class="affil-name">NCTE Approved</div>
+          <small>For D.EL.ED (B.T.C.) Program</small>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="affil-badge">
+          <div style="font-size:2rem;margin-bottom:5px;"><i class="fas fa-school text-danger"></i></div>
+          <div class="affil-name">Self-Examination Center</div>
+          <small>For Female Students</small>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="affil-badge">
+          <div style="font-size:2rem;margin-bottom:5px;"><i class="fas fa-graduation-cap" style="color: var(--gold);"></i></div>
+          <div class="affil-name">Scholarship Approved</div>
+          <small>UP Govt. Schemes for all eligible students</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-title-wrapper">
+      <div class="section-eyebrow">Campus Life</div>
+      <h2 class="section-title">Photo Gallery</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4" id="home-gallery-grid">
+      <div class="col-lg-4 col-md-6">
+        <a href="image/hero (2).jpg" class="gallery-item" data-caption="College Campus">
+          <img src="image/hero (2).jpg" alt="Main Building">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            <div class="gallery-title">College Campus</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="image/hero (4).jpg" class="gallery-item" data-caption="Science Lab">
+          <img src="image/hero (4).jpg" alt="Science Lab">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            <div class="gallery-title">Advanced Science Lab</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="image/b64f5ea9-26cc-44e8-8adb-820074c8f3af.jpg" class="gallery-item" data-caption="Computer Lab">
+          <img src="image/b64f5ea9-26cc-44e8-8adb-820074c8f3af.jpg" alt="Computer Lab">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            <div class="gallery-title">Computer Lab</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="gallery.html" class="btn-hero-primary" style="padding: 12px 30px;">View Full Gallery <i class="fas fa-arrow-right ms-2"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Linked Footer -->
+<div id="footer-placeholder"></div>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://erp.mgddegreecollege.in/online_admission" class="float-apply">
+  <i class="fas fa-graduation-cap"></i>
+  <span>Apply Now</span>
+</a>
+<a href="https://wa.me/919838268666" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<button id="scrollTop" onclick="scrollToTop()">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.js"></script>
+<script>
+  // ===== PARTICLE CANVAS =====
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = (Math.random() - 0.5) * 0.6;
+      this.speedY = -Math.random() * 0.8 - 0.2;
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.color = Math.random() > 0.5 ? '255,215,0' : '255,255,255';
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if (this.y < -10) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // ===== SCROLL ANIMATIONS =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.aos-fade-up').forEach(el => observer.observe(el));
+
+  // ===== SCROLL TO TOP =====
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== FORM SUBMIT =====
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✅ Enquiry Submitted! We will contact you soon.';
+    btn.style.background = 'linear-gradient(135deg, var(--forest-green), #0a4d1a)';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Enquiry / जानकारी भेजें';
+      btn.style.background = '';
+      e.target.reset();
+    }, 4000);
+  }
+
+  // ===== ACTIVE NAV ON SCROLL =====
+  window.addEventListener('scroll', () => {
+    const sections = ['home','about','courses','facilities','gallery','contact'];
+    const scrollPos = window.scrollY + 120;
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.offsetTop;
+        const bottom = top + el.offsetHeight;
+        const link = document.querySelector(`.main-navbar a[href="index.html#${id}"]`);
+        if (link) {
+          if (scrollPos >= top && scrollPos < bottom) {
+            document.querySelectorAll('.main-navbar .nav-link, .main-navbar .dropdown-item').forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            const navLink = link.closest('.nav-item').querySelector('.nav-link');
+            if (navLink) navLink.classList.add('active');
+          }
+        }
+      }
+    });
+  });
+
+  // ===== INITIALIZE LIGHTBOX =====
+  baguetteBox.run('#home-gallery-grid', {
+    // This filter includes only valid image file links
+    filter: /(\.jpg|\.jpeg|\.png|\.gif|\.JPG)$/i
+  });
+</script>
+</body>
+</html>
